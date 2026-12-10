@@ -4,26 +4,17 @@ import * as React from "react"
 import Link from "next/link"
 import { useQuery } from "@tanstack/react-query"
 import {
-  BookOpen,
   Rocket,
   Activity,
   Terminal,
   Copy,
   Check,
-  ExternalLink,
   Code2,
-  Layers,
-  ShieldCheck,
-  Zap,
-  Server,
-  ArrowRight,
   Flame,
-  Gauge,
   Sparkles,
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import {
   Card,
   CardHeader,
@@ -54,7 +45,6 @@ export default function DocsPage() {
   const activeProject =
     projects.find((p) => p.id === currentProjectId) || projects[0]
   const apiKey = "strim_live_YOUR_PROJECT_API_KEY"
-  const projectId = activeProject?.id || "proj_wordly_demo"
 
   const handleCopy = (text: string, id: string) => {
     navigator.clipboard.writeText(text)
@@ -175,7 +165,7 @@ export const POST = withStrim(async (req: NextRequest) => {
           className="font-mono text-xs"
         >
           <Code2 className="mr-1.5 size-3.5" />
-          Next.js "Wordly" E2E Guide
+          Next.js &quot;Wordly&quot; E2E Guide
         </Button>
         <Button
           variant={activeTab === "quickstart" ? "default" : "outline"}
@@ -677,8 +667,9 @@ export const POST = withStrim(async (req: NextRequest) => {
                     One-Click Middleware Modal
                   </div>
                   <p className="mt-1 text-foreground-muted">
-                    Open Integrations &rarr; "Add Live Traffic Telemetry" to
-                    copy pre-filled code with your exact project API key.
+                    Open Integrations &rarr; &quot;Add Live Traffic
+                    Telemetry&quot; to copy pre-filled code with your exact
+                    project API key.
                   </p>
                   <Button
                     variant="link"

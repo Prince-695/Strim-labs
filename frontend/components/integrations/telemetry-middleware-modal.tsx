@@ -2,16 +2,7 @@
 
 import * as React from "react"
 import Link from "next/link"
-import {
-  Copy,
-  Check,
-  Terminal,
-  ExternalLink,
-  Key,
-  Code2,
-  ShieldCheck,
-  X,
-} from "lucide-react"
+import { Copy, Check, ExternalLink, Key, Code2, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
   Card,

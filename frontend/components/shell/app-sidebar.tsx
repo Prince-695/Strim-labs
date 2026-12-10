@@ -7,11 +7,8 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   FolderKanban,
-  Crosshair,
   Rocket,
   History,
-  Gauge,
-  GitCompare,
   LineChart,
   Network,
   Sparkles,

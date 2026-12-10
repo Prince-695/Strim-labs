@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, Play, PanelLeftClose, PanelLeftOpen } from "lucide-react"
+import { Menu, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { useUIStore } from "@/lib/stores/ui-store"
 import { ProjectSwitcher } from "@/components/shell/project-switcher"
 import { UserMenuDropdown } from "@/components/shell/user-menu-dropdown"
