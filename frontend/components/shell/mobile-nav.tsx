@@ -18,6 +18,7 @@ import {
   Sparkles,
   Blocks,
   Key,
+  BookOpen,
   Building,
   Settings,
   LogOut,
@@ -57,6 +58,7 @@ const navSections = [
     items: [
       { title: "Integrations", href: "/dashboard/integrations", icon: Blocks },
       { title: "API Keys", href: "/dashboard/settings/api-keys", icon: Key },
+      { title: "Documentation", href: "/dashboard/docs", icon: BookOpen },
       {
         title: "Organization",
         href: "/dashboard/settings/organization",

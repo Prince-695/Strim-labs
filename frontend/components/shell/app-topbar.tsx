@@ -20,7 +20,7 @@ export function AppTopbar() {
     : "Overview"
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md md:px-6">
+    <header className="sticky top-0 z-30 flex h-16 w-full shrink-0 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur-md md:px-6">
       {/* Left Area: Sidebar Toggle + Mobile Menu + Context */}
       <div className="flex items-center gap-2 sm:gap-3">
         {/* Mobile Menu Button */}

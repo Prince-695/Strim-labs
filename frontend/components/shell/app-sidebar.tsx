@@ -17,6 +17,7 @@ import {
   Sparkles,
   Blocks,
   Key,
+  BookOpen,
   LogOut,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -65,6 +66,7 @@ const navSections: NavSection[] = [
     items: [
       { title: "Integrations", href: "/dashboard/integrations", icon: Blocks },
       { title: "API Keys", href: "/dashboard/settings/api-keys", icon: Key },
+      { title: "Documentation", href: "/dashboard/docs", icon: BookOpen },
     ],
   },
 ]

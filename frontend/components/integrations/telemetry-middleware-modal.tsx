@@ -29,7 +29,7 @@ interface TelemetryMiddlewareModalProps {
   apiKey?: string
 }
 
-type MiddlewareFramework = "node" | "python" | "curl"
+type MiddlewareFramework = "node" | "nextjs" | "python" | "curl"
 
 export function TelemetryMiddlewareModal({
   isOpen,
@@ -43,19 +43,28 @@ export function TelemetryMiddlewareModal({
   if (!isOpen) return null
 
   const nodeSnippet = `// Install: npm install @strim-labs/node
-import { strimMiddleware } from "@strim-labs/node";
+import { strim } from "@strim-labs/node";
 
-// Mount middleware in Express
-app.use(strimMiddleware({ 
-  apiKey: "${apiKey}", 
-  projectId: "${projectId}" 
+// Mount middleware in Express (reads STRIM_API_KEY env if omitted)
+app.use(strim({
+  apiKey: "${apiKey}",
+  service: "api-service"
 }));`
 
-  const pythonSnippet = `# Install: pip install strim-labs
-from strim import StrimMiddleware
+  const nextjsSnippet = `// Install: npm install @strim-labs/node
+// Set STRIM_API_KEY="${apiKey}" in .env.local
+import { NextRequest, NextResponse } from "next/server";
+import { withStrim } from "@strim-labs/node";
 
-# Mount middleware in FastAPI
-app.add_middleware(StrimMiddleware, api_key="${apiKey}")`
+export const GET = withStrim(async (req: NextRequest) => {
+  return NextResponse.json({ ok: true });
+}, { route: "/api/health" });`
+
+  const pythonSnippet = `# Install: pip install strim-labs
+from strim import StrimFastAPIMiddleware
+
+# Mount middleware in FastAPI (reads STRIM_API_KEY env if omitted)
+app.add_middleware(StrimFastAPIMiddleware, api_key="${apiKey}")`
 
   const curlSnippet = `curl -X POST https://api.strimlabs.com/v1/ingest/events \\
   -H "X-API-Key: ${apiKey}" \\
@@ -65,9 +74,11 @@ app.add_middleware(StrimMiddleware, api_key="${apiKey}")`
   const currentSnippet =
     activeTab === "node"
       ? nodeSnippet
-      : activeTab === "python"
-        ? pythonSnippet
-        : curlSnippet
+      : activeTab === "nextjs"
+        ? nextjsSnippet
+        : activeTab === "python"
+          ? pythonSnippet
+          : curlSnippet
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(currentSnippet)
@@ -108,9 +119,10 @@ app.add_middleware(StrimMiddleware, api_key="${apiKey}")`
             <div className="inline-flex rounded-lg border border-border-subtle bg-surface-raised p-0.5">
               {(
                 [
-                  { id: "node", label: "Node.js (Express)" },
-                  { id: "python", label: "Python (FastAPI)" },
-                  { id: "curl", label: "cURL Test" },
+                  { id: "node", label: "Express" },
+                  { id: "nextjs", label: "Next.js" },
+                  { id: "python", label: "FastAPI" },
+                  { id: "curl", label: "cURL" },
                 ] as const
               ).map((tab) => (
                 <button
@@ -148,9 +160,11 @@ app.add_middleware(StrimMiddleware, api_key="${apiKey}")`
               <span>
                 {activeTab === "node"
                   ? "Express Middleware Integration:"
-                  : activeTab === "python"
-                    ? "FastAPI ASGI Middleware Integration:"
-                    : "Manual Ingestion Event HTTP POST:"}
+                  : activeTab === "nextjs"
+                    ? "Next.js App Router Wrapper:"
+                    : activeTab === "python"
+                      ? "FastAPI ASGI Middleware Integration:"
+                      : "Manual Ingestion Event HTTP POST:"}
               </span>
               <span className="text-sand">
                 Project: {projectId.slice(0, 16)}...
